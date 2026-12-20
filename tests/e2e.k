@@ -22,5 +22,14 @@ fn main() {
     assert(collections_persistent::update_copy(st, v1, 2, 333, v3) == 0 && v3 == 3);
     assert(collections_persistent::read_version(st, v1, 2, x) == 0 && x == 0);
     assert(collections_persistent::read_version(st, v3, 1, x) == 0 && x == 100);
+
+    // 04: out-of-bounds read/update & version history full diagnostics
+    assert(collections_persistent::read_version(st, 99, 0, x) == 1);
+    var v_err: i64 = -1;
+    assert(collections_persistent::update_copy(st, 0, 99, 1, v_err) == 1);
+    var tiny = collections_persistent::PersistentStore { len: 2, ver_count: 1, max_vers: 1, .. };
+    let rc_full = collections_persistent::update_copy(tiny, 0, 0, 7, v_err);
+    assert(rc_full == 2 && collections_persistent::persistent_diagnostic(rc_full) == "version history full");
+    assert(collections_persistent::persistent_diagnostic(0) == "ok");
     print("E2E OK");
 }
