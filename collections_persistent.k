@@ -1,6 +1,6 @@
 namespace collections_persistent;
 import std;
-import .internal.core;
+import .internal.collections_persistent_core;
 
 struct PersistentStore {
     len:       i64 = 4,
@@ -37,7 +37,7 @@ fn update_copy(st: PersistentStore&, base_ver: i64, idx: i64, val: i64, new_ver:
         return 2;
     }
     let nv = st.ver_count;
-    core::copy_ver(st.data, base_ver, nv, st.len);
+    collections_persistent_core::copy_ver(st.data, base_ver, nv, st.len);
     st.data[nv * 16 + idx] = val;
     st.ver_count += 1;
     new_ver = nv;

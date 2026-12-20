@@ -1,4 +1,4 @@
-namespace core;
+namespace collections_persistent_core;
 import std;
 
 fn copy_ver(data: i64[256]&, src_ver: i64, dst_ver: i64, len: i64) {
