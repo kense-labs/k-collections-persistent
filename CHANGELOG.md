@@ -2,6 +2,12 @@
 
 All notable changes to `k-collections-persistent` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `latest_version`, `version_count`, `fork_version`, `diff_count`, and `reset` operations to `collections_persistent`.
+- Extended E2E tests and verification model to cover the new APIs.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

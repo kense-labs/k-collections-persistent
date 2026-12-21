@@ -43,3 +43,49 @@ inline fn update_copy(st: PersistentStore&, base_ver: i64, idx: i64, val: i64, n
     new_ver = nv;
     return 0;
 }
+
+inline fn latest_version(st: PersistentStore&) -> i64 {
+    return st.ver_count - 1;
+}
+
+inline fn version_count(st: PersistentStore&) -> i64 {
+    return st.ver_count;
+}
+
+inline fn fork_version(st: PersistentStore&, base_ver: i64, new_ver: i64&) -> i64 {
+    new_ver = -1;
+    if st.len < 1 || st.len > 16 || base_ver < 0 || base_ver >= st.ver_count {
+        return 1;
+    }
+    if st.ver_count >= st.max_vers || st.ver_count >= 16 {
+        return 2;
+    }
+    let nv = st.ver_count;
+    collections_persistent_core::copy_ver(st.data, base_ver, nv, st.len);
+    st.ver_count += 1;
+    new_ver = nv;
+    return 0;
+}
+
+inline fn diff_count(st: PersistentStore&, ver_a: i64, ver_b: i64, count: i64&) -> i64 {
+    count = 0;
+    if ver_a < 0 || ver_a >= st.ver_count || ver_b < 0 || ver_b >= st.ver_count {
+        return 1;
+    }
+    let ba = ver_a * 16;
+    let bb = ver_b * 16;
+    var c: i64 = 0;
+    for i in st.len {
+        if st.data[(ba + i) & 255] != st.data[(bb + i) & 255] { c += 1; }
+    }
+    count = c;
+    return 0;
+}
+
+inline fn reset(st: PersistentStore&) {
+    st.ver_count = 1;
+    let n = if st.len < 0 { 0 } else if st.len > 16 { 16 } else { st.len };
+    for i in n {
+        st.data[i & 15] = 0;
+    }
+}

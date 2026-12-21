@@ -29,4 +29,14 @@ fn main() {
             k += 1;
         }
     }
+    var st2 = collections_persistent::PersistentStore { len: 4, ver_count: 1, max_vers: 8, .. };
+    var va: i64 = -1;
+    var vb: i64 = -1;
+    let _ = collections_persistent::update_copy(st2, 0, 1, 55, va);
+    let frc = collections_persistent::fork_version(st2, va, vb);
+    var dc: i64 = -1;
+    let drc = collections_persistent::diff_count(st2, 0, vb, dc);
+    let ok2 = frc == 0 && drc == 0 && dc == 1 && collections_persistent::latest_version(st2) == 2 && collections_persistent::version_count(st2) == 3;
+    collections_persistent::reset(st2);
+    law(k, true, ok2, collections_persistent::version_count(st2) == 1);
 }

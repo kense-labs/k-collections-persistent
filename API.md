@@ -3,8 +3,14 @@
 建议导入名为 `collections_persistent`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-update_copy(input, options) -> Result
-persistent_diagnostic(error) -> Diagnostic
+read_version(st: PersistentStore&, ver: i64, idx: i64, out: i64&) -> i64
+update_copy(st: PersistentStore&, base_ver: i64, idx: i64, val: i64, new_ver: i64&) -> i64
+fork_version(st: PersistentStore&, base_ver: i64, new_ver: i64&) -> i64
+diff_count(st: PersistentStore&, ver_a: i64, ver_b: i64, count: i64&) -> i64
+latest_version(st: PersistentStore&) -> i64
+version_count(st: PersistentStore&) -> i64
+reset(st: PersistentStore&)
+persistent_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

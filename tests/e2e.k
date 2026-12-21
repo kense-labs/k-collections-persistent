@@ -31,5 +31,14 @@ fn main() {
     let rc_full = collections_persistent::update_copy(tiny, 0, 0, 7, v_err);
     assert(rc_full == 2 && collections_persistent::persistent_diagnostic(rc_full) == "version history full");
     assert(collections_persistent::persistent_diagnostic(0) == "ok");
+    // 05: latest_version, version_count, fork_version, diff_count, reset
+    assert(collections_persistent::version_count(st) == 4 && collections_persistent::latest_version(st) == 3);
+    var vf: i64 = -1;
+    assert(collections_persistent::fork_version(st, v3, vf) == 0 && vf == 4);
+    var dc: i64 = -1;
+    assert(collections_persistent::diff_count(st, v3, vf, dc) == 0 && dc == 0);
+    assert(collections_persistent::diff_count(st, 0, v3, dc) == 0 && dc == 2);
+    collections_persistent::reset(st);
+    assert(collections_persistent::version_count(st) == 1 && collections_persistent::latest_version(st) == 0);
     print("E2E OK");
 }
