@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `717f45467c574c397533f80f26e31279fa80c90b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `5861e0289c05b6d2a120a0f045e95f79d63ff2d0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为版本化持久化不可变数组，每次更新写入新版本快照，保证所有历史版本内容永久不可变且可随时回溯读取。
-- [独立判据及枚举](model.k) 生成 30 个观察值，期望为真的有 8 个，为假的有 22 个。
+- [独立判据及枚举](model.k) 生成 31 个观察值，期望为真的有 9 个，为假的有 22 个。
 - 输入边界为枚举基础版本号 -1..3、写入下标 -1..5 与版本容量上限，校验历史版本零污染与非法版本/下标拒绝。
-- 契约文件 SHA-256 为 `296b17a7f4af9d055d00683bb4cb1bcf90e15635e753489abf21ff85574382bb`。
+- 契约文件 SHA-256 为 `5397a81d2e97e49eef05d8a0cebdad04cb177c684e1d037262466202093c15bc`。
 
 ## 结果
 
 ```text
-states: 59 generated, 30 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=29 Evaluate=29
-VERDICT: PASS
 states: 61 generated, 31 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=30 Evaluate=30
+VERDICT: PASS
+states: 63 generated, 32 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=31 Evaluate=31
 VERDICT: PASS
 ```
 
