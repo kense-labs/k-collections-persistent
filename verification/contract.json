@@ -4,5 +4,12 @@
   "mutant": [
     "if base_ver < 0 || base_ver >= st.ver_count",
     "if base_ver < 0 || base_ver > st.ver_count"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 31,
+    "prefix": 30,
+    "previousFull": 30,
+    "previousSource": "717f45467c574c397533f80f26e31279fa80c90b",
+    "preservedRowsSha256": "7df6c4eb8bec753a95cbb235ed09e84d370b5490e6aacc96cc0beee6590295cc"
+  }
 }
